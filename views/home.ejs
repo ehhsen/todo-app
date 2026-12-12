@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#100d18">
+    <title>Nightfall | Todo Atelier</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/global.css">
+</head>
+<body>
+    <main class="page-shell">
+        <header class="masthead">
+            <a class="brand" href="/" aria-label="Nightfall home">
+                <span class="brand-mark" aria-hidden="true">✦</span>
+                <span>Nightfall</span>
+            </a>
+            <span class="edition">YOUR AFTER-DARK PLANNER</span>
+        </header>
+
+        <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow"><span aria-hidden="true">✧</span> A little order in the twilight</p>
+            <h1 id="page-title">Todo <span>Atelier</span></h1>
+            <p class="intro-copy">Gather your thoughts. Give every little quest a place to begin.</p>
+        </section>
+
+        <section class="composer panel" aria-labelledby="new-todo-title">
+            <div class="section-heading">
+                <span class="ornament" aria-hidden="true">01</span>
+                <div>
+                    <p class="eyebrow">BEGIN A NEW QUEST</p>
+                    <h2 id="new-todo-title">Add a todo</h2>
+                </div>
+            </div>
+            <form action="/todo" method="post" class="todo-form">
+                <label for="title">Title</label>
+                <input id="title" name="title" type="text" placeholder="What is on your mind?" maxlength="120" required>
+
+                <label for="description">Description <span class="optional">(optional)</span></label>
+                <textarea id="description" name="description" rows="3" placeholder="Add a few details to remember..."></textarea>
+
+                <button class="button button-primary" type="submit">
+                    <span aria-hidden="true">＋</span> Add to my list
+                </button>
+            </form>
+        </section>
+
+        <section class="list-section" aria-labelledby="list-title">
+            <div class="list-heading">
+                <div class="section-heading">
+                    <span class="ornament" aria-hidden="true">02</span>
+                    <div>
+                        <p class="eyebrow">YOUR PERSONAL GRIMOIRE</p>
+                        <h2 id="list-title">The list</h2>
+                    </div>
+                </div>
+                <span class="task-count"><%= todos.length %> <%= todos.length === 1 ? "todo" : "todos" %></span>
+            </div>
+
+            <form action="/" method="get" class="search-form" role="search">
+                <label class="sr-only" for="search">Search todos by title or description</label>
+                <span class="search-icon" aria-hidden="true">⌕</span>
+                <input id="search" type="search" name="search" value="<%= search %>" placeholder="Search your todos...">
+                <button class="button button-search" type="submit">Search</button>
+                <% if (search) { %>
+                    <a class="clear-search" href="/" aria-label="Clear search">Clear</a>
+                <% } %>
+            </form>
+
+            <% if (todos.length) { %>
+                <div class="todo-grid">
+                    <% todos.forEach((todo) => { %>
+                        <article class="todo-card">
+                            <span class="card-sparkle" aria-hidden="true">✧</span>
+                            <h3><%= todo.title %></h3>
+                            <% if (todo.description) { %>
+                                <p class="todo-description"><%= todo.description %></p>
+                            <% } else { %>
+                                <p class="todo-description muted">No description added.</p>
+                            <% } %>
+                            <p class="todo-date">
+                                <span aria-hidden="true">☾</span>
+                                <%= new Date(todo.date).toLocaleDateString() %>
+                            </p>
+                        </article>
+                    <% }); %>
+                </div>
+            <% } else { %>
+                <div class="empty-state panel">
+                    <span class="empty-moon" aria-hidden="true">☾</span>
+                    <% if (search) { %>
+                        <h3>No matching todos</h3>
+                        <p>Nothing in your list matches “<%= search %>”. Try a different phrase.</p>
+                    <% } else { %>
+                        <h3>Your page awaits</h3>
+                        <p>Add your first todo above, and let the little quests begin.</p>
+                    <% } %>
+                </div>
+            <% } %>
+        </section>
+
+        <footer class="footer-note"><span aria-hidden="true">✦</span> Made for the things that matter to you <span aria-hidden="true">✦</span></footer>
+    </main>
+</body>
+</html>
