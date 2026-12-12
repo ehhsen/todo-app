@@ -1,5 +1,7 @@
 # Nightfall Todo
 
+Create todos, search by title or description, edit todo details, and delete todos from the page.
+
 ## Run locally
 
 1. Install dependencies with `npm install`.

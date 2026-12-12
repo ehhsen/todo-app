@@ -84,6 +84,23 @@
                                 <span aria-hidden="true">☾</span>
                                 <%= new Date(todo.date).toLocaleDateString() %>
                             </p>
+                            <div class="todo-actions">
+                                <details class="todo-edit">
+                                    <summary>Edit todo</summary>
+                                    <form action="/todo/<%= todo._id %>/update" method="post" class="todo-form todo-edit-form">
+                                        <label for="title-<%= todo._id %>">Title</label>
+                                        <input id="title-<%= todo._id %>" name="title" type="text" value="<%= todo.title %>" maxlength="120" required>
+
+                                        <label for="description-<%= todo._id %>">Description <span class="optional">(optional)</span></label>
+                                        <textarea id="description-<%= todo._id %>" name="description" rows="3"><%= todo.description %></textarea>
+
+                                        <button class="button button-primary" type="submit">Save changes</button>
+                                    </form>
+                                </details>
+                                <form action="/todo/<%= todo._id %>/delete" method="post" class="todo-delete-form" onsubmit="return confirm('Delete this todo?')">
+                                    <button class="button button-danger" type="submit">Delete</button>
+                                </form>
+                            </div>
                         </article>
                     <% }); %>
                 </div>

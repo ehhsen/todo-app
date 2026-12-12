@@ -94,6 +94,54 @@ app.post("/todo", async (req, res, next) => {
   }
 });
 
+app.post("/todo/:id/update", async (req, res, next) => {
+  const title = typeof req.body.title === "string" ? req.body.title.trim() : "";
+  const description =
+    typeof req.body.description === "string" ? req.body.description.trim() : "";
+
+  if (!mongoose.isValidObjectId(req.params.id)) {
+    return res.status(400).send("Invalid todo ID.");
+  }
+
+  if (!title) {
+    return res.status(400).send("A todo title is required.");
+  }
+
+  try {
+    const todo = await Todo.findByIdAndUpdate(
+      req.params.id,
+      { title, description },
+      { new: true, runValidators: true },
+    );
+
+    if (!todo) {
+      return res.status(404).send("Todo not found.");
+    }
+
+    res.redirect("/");
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.post("/todo/:id/delete", async (req, res, next) => {
+  if (!mongoose.isValidObjectId(req.params.id)) {
+    return res.status(400).send("Invalid todo ID.");
+  }
+
+  try {
+    const todo = await Todo.findByIdAndDelete(req.params.id);
+
+    if (!todo) {
+      return res.status(404).send("Todo not found.");
+    }
+
+    res.redirect("/");
+  } catch (error) {
+    next(error);
+  }
+});
+
 app.use((error, req, res, next) => {
   console.error("Todo app request failed:", error);
   res.status(500).send("The todo app could not complete your request. Check the server logs.");

@@ -364,6 +364,69 @@ a {
   color: var(--rose);
 }
 
+.todo-actions {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.todo-edit {
+  flex: 1;
+  min-width: 0;
+}
+
+.todo-edit summary {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  padding: 0 12px;
+  border: 1px solid rgb(196 164 239 / 35%);
+  border-radius: 8px;
+  color: var(--violet);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 700;
+  list-style: none;
+}
+
+.todo-edit summary::-webkit-details-marker {
+  display: none;
+}
+
+.todo-edit[open] summary {
+  margin-bottom: 5px;
+}
+
+.todo-edit-form {
+  margin-top: 10px;
+}
+
+.todo-edit-form textarea {
+  min-height: 70px;
+}
+
+.todo-edit-form .button-primary {
+  margin-top: 3px;
+}
+
+.todo-delete-form {
+  margin: 0;
+}
+
+.button-danger {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid rgb(238 168 198 / 35%);
+  color: var(--rose);
+  background: transparent;
+  font-size: 0.82rem;
+}
+
+.button-danger:hover {
+  background: rgb(238 168 198 / 10%);
+}
+
 .empty-state {
   padding: 31px 20px;
   text-align: center;
